@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>QOS 实时监控</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="title">QOS 实时监控</div>
+      <div class="controls">
+        <input id="symbol" value="BTCUSDT" />
+        <select id="interval">
+          <option value="1m">1m</option>
+          <option value="5m">5m</option>
+          <option value="15m">15m</option>
+          <option value="30m">30m</option>
+          <option value="1h">1h</option>
+          <option value="2h">2h</option>
+          <option value="4h">4h</option>
+        </select>
+        <button id="startBtn">开始</button>
+      </div>
+    </header>
+    <main class="content">
+      <section class="chart-area">
+        <canvas id="chart"></canvas>
+        <div class="price-line">
+          <span id="lastPrice">--</span>
+          <span class="unit">USDT</span>
+          <span id="changePercent" class="change"></span>
+        </div>
+      </section>
+      <aside class="sidebar">
+        <div class="panel">
+          <div class="panel-title">价格提醒</div>
+          <div id="alertContent" class="alert-content">等待设置...</div>
+        </div>
+        <div class="panel alert-panel">
+          <div class="panel-title">波动报警</div>
+          <div id="alertList" class="alert-list"></div>
+        </div>
+        <div class="panel signal-panel">
+          <div class="panel-title">交易信号</div>
+          <div id="signalPanel" class="signal-content">等待数据...</div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">目标价格</div>
+          <input id="targetPrice" type="number" step="0.01" placeholder="输入价格后回车" />
+          <div class="direction-group">
+            <label><input type="radio" name="direction" value=">=" checked /> 向上突破 ≥</label>
+            <label><input type="radio" name="direction" value="<=" /> 向下跌破 ≤</label>
+          </div>
+          <button id="setTargetBtn">设置</button>
+        </div>
+        <div class="panel">
+          <div class="panel-title">状态</div>
+          <div class="status-content">
+            <div>连接: <span id="wsStatus">未连接</span></div>
+            <div>最新价: <span id="statusPrice">--</span></div>
+            <div>目标价: <span id="statusTarget">--</span></div>
+          </div>
+        </div>
+        <div class="panel log-panel">
+          <div class="panel-title">日志</div>
+          <div id="logContent" class="log-content"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/js/ui.js"></script>
+<script src="/js/chart.js"></script>
+<script src="/js/alert.js"></script>
+<script src="/js/signal-panel.js"></script>
+<script src="/js/alert-panel.js"></script>
+<script src="/js/ws-client.js"></script>
+<script src="/js/main.js"></script>
+</body>
+</html>
+<script>
+  // 用户首次点击时请求通知权限
+  document.addEventListener('click', function requestNotify() {
+    if ('Notification' in window && Notification.permission === 'default') {
+      Notification.requestPermission();
+    }
+    document.removeEventListener('click', requestNotify);
+  }, { once: true });
+</script>
